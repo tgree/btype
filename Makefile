@@ -1,5 +1,5 @@
 MODULE      := btype
-MODULE_VERS := 0.1.7
+MODULE_VERS := 0.1.8
 MODULES := $(wildcard \
 	README.rst \
 	setup.cfg \
