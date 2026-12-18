@@ -1,3 +1,5 @@
+import unittest
+
 import btype
 
 
@@ -20,6 +22,12 @@ class Foo(btype.Struct):
     freq      = btype.float32_t()
 
 
-f  = Foo()
-f2 = Foo.unpack(f.pack())
-assert f.pack() == f2.pack()
+class TestRoundTrip(unittest.TestCase):
+    def test_pack_unpack(self):
+        f  = Foo()
+        f2 = Foo.unpack(f.pack())
+        self.assertEqual(f.pack(), f2.pack())
+
+
+if __name__ == '__main__':
+    unittest.main()

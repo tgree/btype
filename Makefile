@@ -15,12 +15,16 @@ clean:
 	find . -name "*.pyc" | xargs rm
 	find . -name __pycache__ | xargs rm -r
 
+.PHONY: test
+test:
+	$(PYTHON) -m unittest discover -s tests -t .
+
 .PHONY: lint
 lint: flake8 pylint
 
 .PHONY: flake8
 flake8:
-	python3 -m flake8 $(PKG)
+	python3 -m flake8 $(PKG) tests
 
 .PHONY: pylint
 pylint:
