@@ -22,7 +22,6 @@ class TestStructArrays(unittest.TestCase):
     Each struct must own the structs in its arrays: changing one must
     never change another struct or the defaults of later ones.
     '''
-    @unittest.expectedFailure
     def test_defaults_not_shared(self):
         a = Drawing()
         b = Drawing()
@@ -32,7 +31,6 @@ class TestStructArrays(unittest.TestCase):
         self.assertEqual(b.shape.points[0].x, 0xFFFFFFFF)
         self.assertEqual(Drawing().shape.points[0].x, 0xFFFFFFFF)
 
-    @unittest.expectedFailure
     def test_assign_list_copies(self):
         p = Point(x=1, y=2)
         s = Shape()
@@ -40,7 +38,6 @@ class TestStructArrays(unittest.TestCase):
         p.x = 3
         self.assertEqual(s.points[0].x, 1)
 
-    @unittest.expectedFailure
     def test_assign_elem_copies(self):
         p = Point(x=1, y=2)
         s = Shape()
@@ -48,7 +45,6 @@ class TestStructArrays(unittest.TestCase):
         p.x = 3
         self.assertEqual(s.points[0].x, 1)
 
-    @unittest.expectedFailure
     def test_assign_slice_copies(self):
         p = Point(x=1, y=2)
         s = Shape()
@@ -56,7 +52,6 @@ class TestStructArrays(unittest.TestCase):
         p.x = 3
         self.assertEqual(s.points[0].x, 1)
 
-    @unittest.expectedFailure
     def test_assign_struct_copies(self):
         s = Shape()
         s.points[0].x = 1

@@ -55,6 +55,10 @@ class NumericType(Type):
     def _make(self):
         return self._default
 
+    @staticmethod
+    def _copy(v):
+        return v
+
     @classmethod
     def _make_from_array(cls, a):
         cls._validate(a[0])
@@ -177,8 +181,10 @@ class ArrayElems(list):
                                 '(got %s expected %s).' % (rlen, slen))
             for e in v:
                 self._atype._type._validate(e)
+            v = [self._atype._type._copy(e) for e in v]
         else:
             self._atype._type._validate(v)
+            v = self._atype._type._copy(v)
         super().__setitem__(k, v)
 
 
@@ -194,7 +200,7 @@ class Array(Type):
         if isinstance(v, bytes):
             v = list(v) + [0]*(self._N - len(v))
         self._validate(v)
-        obj._fields[self.name] = ArrayElems(self, v)
+        obj._fields[self.name] = self._copy(v)
 
     def _elems_equal(self, ae, v):
         if isinstance(v, bytes):
@@ -217,6 +223,9 @@ class Array(Type):
 
     def _make(self):
         return ArrayElems(self, (self._type._make() for _ in range(self._N)))
+
+    def _copy(self, v):
+        return ArrayElems(self, (self._type._copy(e) for e in v))
 
     def _make_from_array(self, a):
         return ArrayElems(self, (self._type._make_from_array(a)
@@ -303,14 +312,18 @@ class Struct(Type):
 
     def __set__(self, obj, v):
         self._validate(v)
-        n = self._make()
-        for f in self._FIELDS:
-            setattr(n, f.name, getattr(v, f.name))
-        obj._fields[self.name] = n
+        obj._fields[self.name] = self._copy(v)
 
     @classmethod
     def _make(cls):
         return cls()
+
+    @classmethod
+    def _copy(cls, v):
+        n = cls._make()
+        for f in cls._FIELDS:
+            setattr(n, f.name, getattr(v, f.name))
+        return n
 
     @classmethod
     def _make_from_array(cls, a):
